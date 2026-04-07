@@ -1,0 +1,9 @@
+{
+  "libraryEventID": null,
+  "libraryEventType": "NEW",
+  "book": {
+    "bookId": 100,
+    "bookName": "Kafka Using Spring Boot",
+    "BookAuthor": "Vibhas"
+  }
+}
