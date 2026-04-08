@@ -1,4 +1,4 @@
-package com.kafka.springboot.spring_kafka.config.kafka;
+package com.kafka.springboot.spring_kafka.config.kafka.library;
 
 import org.apache.kafka.clients.admin.NewTopic;
 import org.springframework.beans.factory.annotation.Value;
@@ -7,12 +7,12 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.kafka.config.TopicBuilder;
 
 @Configuration
-public class LibraryEventConfig {
+public class LibraryEventsConfig {
 
-     public TopicBuilder topicBuilder;
+    public TopicBuilder topicBuilder;
 
-     @Value("${spring.kafka.topic}")
-     private String topic;
+    @Value("${library.event.request.topic}")
+    private String topic;
 
 
     @Bean

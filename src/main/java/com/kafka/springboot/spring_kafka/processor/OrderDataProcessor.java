@@ -9,9 +9,10 @@ import org.springframework.stereotype.Component;
 @Component
 public class OrderDataProcessor {
 
-    private OrderDataService orderDataService;
+    private final OrderDataService orderDataService;
 
-    public OrderData orderData(OrderDataService orderDataService){
+
+    public OrderDataProcessor (OrderDataService orderDataService){
         this.orderDataService = orderDataService;
     }
 

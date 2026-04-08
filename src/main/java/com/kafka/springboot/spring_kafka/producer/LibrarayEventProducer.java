@@ -12,13 +12,13 @@ import org.springframework.stereotype.Component;
 @Component
 public class LibrarayEventProducer {
 
-    @Value("${spring.kafka.topic}")
+    @Value("${library.event.request.topic}")
     private String topic;
 
-    private final KafkaTemplate<Integer, String> kafkaTemplate;
+    private final KafkaTemplate<String, String> kafkaTemplate;
     private final ObjectFactory objectFactory;
 
-    public LibrarayEventProducer(KafkaTemplate<Integer, String> kafkaTemplate,
+    public LibrarayEventProducer(KafkaTemplate<String, String> kafkaTemplate,
                                  ObjectFactory objectFactory){
         this.kafkaTemplate = kafkaTemplate;
         this.objectFactory = objectFactory;
@@ -26,25 +26,25 @@ public class LibrarayEventProducer {
 
 
     public void sendLibraryEvent(LibraryEvent libraryEvent){
-        var key = libraryEvent.libraryEventID();
+        var key = libraryEvent.libraryEventID().toString();
         var value = objectFactory.writeValueAsString(libraryEvent);
 
-        var completableFuture  =kafkaTemplate.send(topic, key, value);
+        var completableFuture = kafkaTemplate.send(topic, key, value);
+
         completableFuture.whenComplete((sendResult, throwable) -> {
-            if(throwable!=null){
+            if (throwable != null){
                 handFaliure(key, value, throwable);
-            }else {
+            } else {
                 handleSucess(key, value, sendResult);
             }
-                
         });
     }
 
-    private void handleSucess(Integer key, String value, SendResult<Integer, String> sendResult) {
+    private void handleSucess(String key, String value, SendResult<String, String> sendResult) {
         log.info("Message sent sucessfully for they key :{} amd the value: {}, amd the partition: {}", key, value, sendResult.getRecordMetadata().partition());
     }
 
-    private void handFaliure(Integer key, String value, Throwable throwable) {
+    private void handFaliure(String  key, String value, Throwable throwable) {
         log.error("Error sending the message: {}",throwable.getMessage(), throwable);
     }
 }

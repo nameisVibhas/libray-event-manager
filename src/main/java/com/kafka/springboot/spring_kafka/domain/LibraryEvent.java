@@ -5,8 +5,4 @@ public record LibraryEvent(
         LibraryEventType libraryEventType,
         Book book
 ) {
-
-
-
-
 }

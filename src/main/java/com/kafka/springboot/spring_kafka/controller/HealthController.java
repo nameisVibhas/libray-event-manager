@@ -1,6 +1,6 @@
 package com.kafka.springboot.spring_kafka.controller;
 
-import com.kafka.springboot.spring_kafka.config.PropertiesConfig;
+import com.kafka.springboot.spring_kafka.config.properties.PropertiesConfig;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
